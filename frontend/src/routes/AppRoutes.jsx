@@ -7,6 +7,8 @@ import DashboardPage from "../pages/Dashboard/DashboardPage";
 import CreateProjectPage from "../pages/Projects/CreateProjectPage";
 import ProjectDetailsPage from "../pages/Projects/ProjectDetailsPage";
 
+import ProtectedRoute from "./ProtectedRoute";
+
 function AppRoutes() {
   return (
     <Routes>
@@ -16,11 +18,11 @@ function AppRoutes() {
 
       <Route path="/register" element={<RegisterPage />} />
 
-      <Route path="/dashboard" element={<DashboardPage />} />
-
-      <Route path="/projects/new" element={<CreateProjectPage />} />
-
-      <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/projects/new" element={<CreateProjectPage />} />
+        <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+      </Route>
     </Routes>
   );
 }

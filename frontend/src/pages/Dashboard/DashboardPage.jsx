@@ -1,4 +1,4 @@
-import Sidebar from "../../components/dashboard/sidebar";
+import Sidebar from "../../components/dashboard/Sidebar";
 import DashboardHeader from "../../components/dashboard/DashboardHeader";
 import ProjectCard from "../../components/dashboard/ProjectCard";
 import EmptyProjects from "../../components/dashboard/EmptyProjects";

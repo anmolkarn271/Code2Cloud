@@ -6,8 +6,18 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function Sidebar() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    navigate("/login", { replace: true });
+  }
+
   return (
     <aside className="hidden min-h-screen w-64 border-r border-slate-200 bg-white lg:flex lg:flex-col">
       {/* Logo */}
@@ -54,7 +64,10 @@ function Sidebar() {
 
       {/* Logout */}
       <div className="border-t border-slate-200 p-3">
-        <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >
           <LogOut size={18} />
           Logout
         </button>

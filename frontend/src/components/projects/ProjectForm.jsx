@@ -25,18 +25,38 @@ function ProjectForm() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     setLoading(true);
 
-    console.log("Project data:", formData);
+    try {
+      const token = localStorage.getItem("token");
 
-    // Backend API will be connected here later.
-    setTimeout(() => {
-      setLoading(false);
+      const response = await fetch("http://localhost:5000/api/projects", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to create project");
+      }
+
+      console.log("Project created:", data.project);
+
       navigate("/dashboard");
-    }, 700);
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
