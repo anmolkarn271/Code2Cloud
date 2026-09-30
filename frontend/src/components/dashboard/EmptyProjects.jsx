@@ -1,4 +1,5 @@
 import { FolderGit2, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function EmptyProjects() {
   return (
@@ -16,10 +17,13 @@ function EmptyProjects() {
         to start deploying applications with Code2Cloud.
       </p>
 
-      <button className="mt-6 flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">
+      <Link
+        to="/projects/new"
+        className="mt-6 flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+      >
         <Plus size={17} />
         Create Project
-      </button>
+      </Link>
     </div>
   );
 }

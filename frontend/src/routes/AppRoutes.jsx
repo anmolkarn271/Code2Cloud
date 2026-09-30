@@ -5,7 +5,11 @@ import LoginPage from "../pages/Login/LoginPage";
 import RegisterPage from "../pages/Register/RegisterPage";
 import DashboardPage from "../pages/Dashboard/DashboardPage";
 import CreateProjectPage from "../pages/Projects/CreateProjectPage";
-import ProjectDetailsPage from "../pages/Projects/ProjectDetailsPage";
+import ProjectsPage from "../pages/Projects/ProjectsPage";
+import DeploymentsPage from "../pages/Deployments/DeploymentsPage";
+import MonitoringPage from "../pages/Monitoring/MonitoringPage";
+import SettingsPage from "../pages/Settings/SettingsPage";
+
 
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -21,7 +25,10 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/projects/new" element={<CreateProjectPage />} />
-        <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/deployments" element={<DeploymentsPage />} />
+        <Route path="/monitoring" element={<MonitoringPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
       </Route>
     </Routes>
   );

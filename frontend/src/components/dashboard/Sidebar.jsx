@@ -4,19 +4,13 @@ import {
   Rocket,
   Activity,
   Settings,
-  LogOut,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function Sidebar() {
-  const navigate = useNavigate();
+  const location = useLocation();
+  const isActive = (path) => location.pathname === path;
 
-  function handleLogout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    navigate("/login", { replace: true });
-  }
 
   return (
     <aside className="hidden min-h-screen w-64 border-r border-slate-200 bg-white lg:flex lg:flex-col">
@@ -35,43 +29,60 @@ function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1 px-3 py-5">
-        <NavItem
-          icon={<LayoutDashboard size={18} />}
-          label="Dashboard"
-          active
-        />
+        <Link
+          to="/dashboard"
+          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive("/dashboard")
+              ? "bg-slate-900 text-white"
+              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}        >
+          <LayoutDashboard size={18} />
+          Dashboard
+        </Link>
 
-        <NavItem
-          icon={<FolderGit2 size={18} />}
-          label="Projects"
-        />
+        <Link
+          to="/projects"
+          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive("/projects")
+              ? "bg-slate-900 text-white"
+              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}        >
+          <FolderGit2 size={18} />
+          Projects
+        </Link>
 
-        <NavItem
-          icon={<Rocket size={18} />}
-          label="Deployments"
-        />
+        <Link
+          to="/deployments"
+          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive("/deployments")
+              ? "bg-slate-900 text-white"
+              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}        >
+          <Rocket size={18} />
+          Deployments
+        </Link>
 
-        <NavItem
-          icon={<Activity size={18} />}
-          label="Monitoring"
-        />
+        <Link
+          to="/monitoring"
+          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive("/monitoring")
+              ? "bg-slate-900 text-white"
+              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}        >
+          <Activity size={18} />
+          Monitoring
+        </Link>
 
-        <NavItem
-          icon={<Settings size={18} />}
-          label="Settings"
-        />
+        <Link
+          to="/settings"
+className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+  isActive("/settings")
+    ? "bg-slate-900 text-white"
+    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+}`}        >
+          <Settings size={18} />
+          Settings
+        </Link>
+
       </nav>
 
-      {/* Logout */}
-      <div className="border-t border-slate-200 p-3">
-        <button
-          onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
-        >
-          <LogOut size={18} />
-          Logout
-        </button>
-      </div>
+     
     </aside>
   );
 }
@@ -79,11 +90,10 @@ function Sidebar() {
 function NavItem({ icon, label, active = false }) {
   return (
     <button
-      className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-        active
-          ? "bg-slate-900 text-white"
-          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-      }`}
+      className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${active
+        ? "bg-slate-900 text-white"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+        }`}
     >
       {icon}
       {label}

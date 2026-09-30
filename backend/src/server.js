@@ -9,6 +9,7 @@ require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
+const githubRoutes = require("./routes/githubRoutes");
 
 const app = express();
 
@@ -17,10 +18,11 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/github", githubRoutes);
 
 app.get("/", (req, res) => {
   res.json({
-    message: "Code2Cloud API is working 🚀"
+    message: "Code2Cloud API is working 🚀",
   });
 });
 
@@ -39,3 +41,4 @@ const startServer = async () => {
 };
 
 startServer();
+
